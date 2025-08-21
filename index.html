@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management - Modern Interface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-20px, -20px) rotate(180deg); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+			font-family: 'Kanit', sans-serif;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            background: rgba(6,0,0,0.66);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 16px 20px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 20px rgba(35,0,0,0.30);
+            transform: scale(1.02);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            border-radius: 2px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            box-shadow: 0 10px 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 15px 30px rgba(78, 205, 196, 0.4);
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 142, 83, 0.1) 100%);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(20px);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            padding-top: 20px;
+            margin-top: 10px;
+            border-top: 2px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .summary-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        .summary-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .summary-total {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+        }
+
+        .table-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ffffff;
+            padding: 20px 16px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .table td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .delete-btn {
+            background: rgba(255, 59, 48, 0.2);
+            color: #ff3b30;
+            border: 1px solid rgba(255, 59, 48, 0.3);
+            border-radius: 12px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .delete-btn:hover {
+            background: rgba(255, 59, 48, 0.3);
+            transform: scale(1.1);
+        }
+
+        .addon-container {
+            display: grid;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .addon-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .addon-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+
+        .addon-checkbox {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-right: 12px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .addon-checkbox:hover {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            transform: scale(1.1);
+        }
+
+        .addon-checkbox:checked {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            border-color: #ff6b6b;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .addon-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .addon-label {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .addon-label:hover {
+            color: #ffffff;
+        }
+
+        .addon-price {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .glass-card {
+                padding: 20px;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+        }
+
+        .loading-animation {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ff6b6b;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏠 หจก.พีเค เซ็นเตอร์ เซอร์วิส</h1>
+            <p>Order Management</p>
+        </div>
+
+        <!-- Order Form -->
+        <div class="glass-card">
+            <div class="section-title">
+                📝 ข้อมูลลูกค้า
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="customerName" class="form-label">ชื่อลูกค้า</label>
+                    <input type="text" id="customerName" class="form-input" placeholder="ชื่อ-นามสกุล">
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone" class="form-label">เบอร์โทร</label>
+                    <input type="tel" id="customerPhone" class="form-input" placeholder="08x-xxx-xxxx">
+                </div>
+                <div class="form-group">
+                    <label for="customerLine" class="form-label">LINE ID</label>
+                    <input type="text" id="customerLine" class="form-input" placeholder="line_id">
+                </div>
+                <div class="form-group">
+                    <label for="orderDate" class="form-label">วันสั่ง</label>
+                    <input type="date" id="orderDate" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="pickupDate" class="form-label">วันนัดรับงาน</label>
+                    <input type="date" id="pickupDate" class="form-input">
+                </div>
+            </div>
+        </div>
+		
+		<!-- Product Info -->
+        <div class="glass-card">
+            <div class="section-title">
+                🛍️ รายละเอียดสินค้า
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="productGroup" class="form-label">กลุ่มสินค้า</label>
+                    <select id="productGroup" class="form-select">
+                        <option value="">-- เลือกกลุ่มสินค้า --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory" class="form-label">Category</label>
+                    <select id="productCategory" class="form-select" disabled>
+                        <option value="">-- กรุณาเลือกกลุ่มสินค้าก่อน --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sku" class="form-label">รหัสวัสดุ (SKU)</label>
+                    <input type="text" id="sku" class="form-input" readonly style="background: rgba(255, 255, 255, 0.05);">
+                </div>
+                <div class="form-group">
+                    <label for="unitPrice" class="form-label">ราคาต่อหน่วย (บาท)</label>
+                    <input type="number" id="unitPrice" class="form-input" min="0" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="quantity" class="form-label">จำนวนที่สั่ง</label>
+                    <input type="number" id="quantity" class="form-input" value="1" min="1">
+                </div>
+                <div class="form-group" id="pagesGroup" style="display: none;">
+                    <label for="pages" class="form-label">จำนวนหน้า</label>
+                    <input type="number" id="pages" class="form-input" value="1" min="1" placeholder="จำนวนหน้า">
+                </div>
+            </div>
+
+            <!-- Add-ons Section -->
+            <div id="addOnsContainer" class="hidden" style="margin-top: 30px;">
+                <div class="section-title">
+                    ✨ Add-on Options
+                </div>
+                <div id="addOnsContent" class="addon-container"></div>
+            </div>
+
+            <!-- Special Note for Sticker Cutting -->
+            <div id="stickerNote" class="hidden" style="margin-top: 20px; padding: 20px; background: rgba(225, 29, 72, 0.1); border: 2px solid rgba(225, 29, 72, 0.3); border-radius: 16px; backdrop-filter: blur(20px);">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                    <span style="font-size: 3rem;">⚠️</span>
+                    <span style="color: #FFE100; font-weight: 600; font-size: 2rem;">หมายเหตุสำคัญสำหรับงานตัดสติกเกอร์</span>
+                </div>
+                <p style="color: rgba(255, 255, 255, 0.9); font-size: 2rem; line-height: 1.5; margin: 0;">
+                    <strong>:</strong> กรุณาระบุขนาดให้ชัดเจน ว่าเป็น <span style="color: #e11d48; font-weight: 600;">นิ้ว</span> หรือ <span style="color: #e11d48; font-weight: 600;">เซนติเมตร (cm)</span>
+			  <div class="payment-method">
+                 <div class="form-group">
+							 
+                   <span style="color: #FFE100; font-weight: 600; font-size: 2rem;">นิ้ว</label>
+                    <input type="tel" id="customerPhone" class="form-input" placeholder="กว้าง x ยาว">
+                </div>
+				  <div class="form-group">
+							 
+                   <span style="color: #FFE100; font-weight: 600; font-size: 2rem;">เซ็นติเมตร</label>
+                    <input type="tel" id="customerPhone" class="form-input" placeholder="กว้าง x ยาว">
+                </div>		 
+                        
+		 </p>
+                </p>
+            </div>
+        </div>
+
+        <!-- Financial Section -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+            <div class="glass-card">
+                <div class="section-title">
+                    💰 การชำระเงิน
+                </div>
+                
+                <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="form-group">
+                        <label for="paidAmount" class="form-label">จ่ายเต็มจำนวน (บาท)</label>
+                        <input type="number" id="paidAmount" class="form-input" placeholder="0.00" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="depositAmount" class="form-label">มัดจำเฉพาะยอด 10,000 ขึ้นไป </label>
+                        <input type="number" id="depositAmount" class="form-input" placeholder="0.00" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod" class="form-label">วิธีการชำระเงิน</label>
+                        <select id="paymentMethod" class="form-select">
+                            <option value="">-- เลือกวิธีชำระ --</option>
+                            <option value="เงินสด">เงินสด</option>
+                            <option value="โอน">โอน</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="staffName" class="form-label">พนักงานผู้รับงาน</label>
+                        <input type="text" id="staffName" class="form-input" placeholder="ชื่อพนักงาน">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Card -->
+            <div class="summary-card">
+                <div class="section-title">
+                    📊 สรุปยอดเงิน
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label">ยอดรวมเงิน (ก่อน VAT)</span>
+                    <span id="subtotal" class="summary-value">0.00 ฿</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">ภาษี 7%</span>
+                    <span id="vat" class="summary-value">0.00 ฿</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">ยอดรวมราคาสินค้า</span>
+                    <span id="total" class="summary-total">0.00 ฿</span>
+                </div>
+				 
+                <div class="summary-row">
+                    <span class="summary-label" style="color: #ff3b30; font-weight: 600;">คงเหลือค้างจ่าย</span>
+                    <span id="balance" class="summary-value" style="color: #ff3b30; font-size: 1.5rem; font-weight: 700;">0.00 ฿</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div style="text-align: center; margin-bottom: 40px;">
+            <button id="addOrderBtn" class="btn">
+                <span>➕ เพิ่มรายการสั่งซื้อ</span>
+            </button>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div class="section-title">
+                    📋 รายการทั้งหมด
+                </div>
+                <button id="exportCsvBtn" class="btn btn-secondary">
+                    📥 เก็บไฟล์
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ชื่อลูกค้า</th>
+                            <th>วันสั่ง</th>
+                            <th>กลุ่มสินค้า</th>
+                            <th>Category</th>
+                            <th>จำนวน</th>
+                            <th>ยอดรวมสินค้า (฿)</th>
+                            <th>คงเหลือ (฿)</th>
+                            <th>วิธีชำระ</th>
+                            <th>พนักงาน</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <tr>
+                            <td colspan="8" class="no-data">ยังไม่มีข้อมูล...</td>
+                        </tr>
+						<tr>
+                            <td colspan="8" class="no-data">ยังไม่มีข้อมูล...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // --- DATA SOURCE ---
+    const productData = {
+        "ตัดสติ๊กเกอร์": {
+            "ตัวอักษรสีเดียว": { sku: "STL",addOns: { "ขนาดโดยรวมของบรรทัด อักษรรวมวรรณยุกต์ สระอู 15 x ไม่เกิน 90 cm": 250, "ขนาดโดยรวมของบรรทัด อักษรรวมวรรณยุกต์ สระอู 30 x ไม่เกิน 90 cm":  500, "ขนาดโดยรวมของบรรทัด อักษรรวมวรรณยุกต์ สระอู 30 x ไม่เกิน 2 เมตร ":  1000 ,"ติดตั้ง (ตร.ม.)": 500 } }, "ตัวอักษร ซ้อน2สี": { sku: "STL",addOns: { "ขนาดโดยรวมของบรรทัด อักษรรวมวรรณยุกต์ สระอู 15 x ไม่เกิน 90 cm": 500, "ขนาดโดยรวมของบรรทัด อักษรรวมวรรณยุกต์ สระอู 30 x ไม่เกิน 90 cm":  1000, "ขนาดโดยรวมของบรรทัด อักษรรวมวรรณยุกต์ สระอู 30 x ไม่เกิน 2 เมตร ":  2000 ,"ติดตั้ง (ตร.ม.)": 500 } },
+			
+			"open-close": { sku: "STopen" ,price: 450 }, 
+			"ติดกระจก เดี่ยว 1.2x2 เมตร": { sku: "STdisplayS",price: 1000 },
+            "ติดกระจก คู่ 3x2 เมตร": { sku: "STdisplayM" ,price: 3000  }, 
+			"สติกเกอร์ฝ้า บังสายตา": { sku: "STF",price: 450  }, 
+			"ป้ายตู้น้ำมัน ด้านละ": { sku: "ST3M",price: 1500 },
+           
+            addOns: { "ดราฟท์": 500, "ลอกของเก่า (ตร.ม.)": 500, "ติดตั้ง (ตร.ม.)": 500 }
+        },
+        "ฉลากสินค้า": {
+            "ขาวด้าน": { sku: "LBmatt",addOns: { "ใบละ": 150,"6ใบ = 1 ตร.ม.": 900,"5 ตร.ม.":3600,"10 ตร.ม.":6000, "50 ตร.ม.":27000} }, 
+			"ขาวเงา": { sku: "LBgloss",addOns: { "ใบละ": 150,"6ใบ = 1 ตร.ม.": 600,"5 ตร.ม.":2500,"10 ตร.ม.":4000, "50 ตร.ม.":150005} }, 
+			"ใส": { sku: "LBclear",addOns: { "ใบละ": 150,"6ใบ = 1 ตร.ม.": 600,"5 ตร.ม.":2500,"10 ตร.ม.":4000, "50 ตร.ม.":150005} }, 
+			"คราฟท์": { sku: "LBcraft",addOns: { "ใบละ": 150,"6ใบ = 1 ตร.ม.": 600,"5 ตร.ม.":2500,"10 ตร.ม.":4000, "50 ตร.ม.":150005} },
+            "กระดาษ": { sku: "LBpaper" ,addOns: {"ใบละ": 180, "6ใบ = 1 ตร.ม.": 900,"5 ตร.ม.":3600,"10 ตร.ม.":6000, "50 ตร.ม.":27000} }, 
+			"ฝ้า": { sku: "LBfrost",addOns: { "ใบละ": 180,"6ใบ = 1 ตร.ม.": 900,"5 ตร.ม.":3600,"10 ตร.ม.":6000, "50 ตร.ม.":27000} }, 
+			
+			"มุก": { sku: "LBpearl" ,addOns: { "ใบละ": 180,"6ใบ = 1 ตร.ม.": 900,"5 ตร.ม.":3600,"10 ตร.ม.":6000, "50 ตร.ม.":27000} }, 
+			"gold": { sku: "LBgold" ,addOns: { "ใบละ": 180,"6ใบ = 1 ตร.ม.": 900,"5 ตร.ม.":3600,"10 ตร.ม.":6000, "50 ตร.ม.":27000} }, 
+			"silver": { sku: "LBsilver" ,addOns: { "ใบละ": 180,"6ใบ = 1 ตร.ม.": 900,"5 ตร.ม.":3600,"10 ตร.ม.":6000, "50 ตร.ม.":27000} }, 
+            "โครเมี่ยม": { sku: "LBchrome" ,addOns: { "ใบละ": 180,"6ใบ = 1 ตร.ม.": 900,"5 ตร.ม.":3600,"10 ตร.ม.":6000, "50 ตร.ม.":27000} }, 
+			
+		
+			addOns: { "ทำไฟล์อักษรล้วน": 300, "ออกแบบฉลาก/สายคาด": 500, "ออกแบบกล่อง": 1500 }
+			
+		},
+        "สายคาดกล่อง": {
+			"สายคาดกล่อง 1 นิ้ว": { sku: "sleeve1", price: 0, 
+							   addOns: { "ยาว9นิ้ว ชุดละ 24 อัน": 80, "ยาว12นิ้ว ชุดละ 18 อัน": 80, "ยาว18.5นิ้ว ชุดละ 12 อัน": 75 } },
+			
+			"สายคาดกล่อง 2 นิ้ว":{ sku: "sleeve2", price: 0,
+								   addOns: { "ยาว9นิ้ว ชุดละ 9 อัน ": 80, "ยาว12นิ้ว ชุดละ 18 อัน": 70, "ยาว18.5นิ้ว ชุดละ 6 อัน": 60 } },
+			
+			"สายคาดกล่อง 3 นิ้ว":{ sku: "sleeve3", price: 0, 
+								  addOns: { "ยาว9นิ้ว ชุดละ 8 อัน": 60, "ยาว12นิ้ว ชุดละ 6 อัน": 70, "ยาว18.5นิ้ว ชุดละ 4 อัน": 60 } },
+			
+			"สายคาดกล่อง 4 นิ้ว":{ sku: "sleeve4", price: 0, 
+								  addOns: { "ยาว9นิ้ว ชุดละ 6 อัน": 80, "ยาว12นิ้ว ชุดละ 4 อัน": 60, "ยาว18.5นิ้ว ชุดละ 3 อัน": 60 } },
+			
+			 addOns: { "ออกแบบฉลาก/สายคาด": 500 }
+			
+        },
+        "TAG แขวนสินค้า": {
+			"TAG ด้านเดียว":{ sku : "TAG" ,addOns : { "3x3 cm ชุดนึงได้ 80 ดวง ": 150, "4x4 cm ชุดนึงได้ 40 ดวง": 150, "5x5 cm ชุดนึงได้ 30 ดวง": 150 } },
+			"TAG สองด้าน":{ sku : "TAG" ,addOns : { "3x3 cm ชุดนึงได้ 80 ดวง ": 200, "4x4 cm ชุดนึงได้ 40 ดวง": 200, "5x5 cm ชุดนึงได้ 30 ดวง": 200 } }
+			
+			
+        },
+        "เมนูอาหาร": {
+            "พลาสวูด ด้านเดียว": { sku: "PM1x", price: 250 }, "พลาสวูด สองด้าน": { sku: "PM2x", price: 350 },
+            "box 3fold": { sku: "AM", price: 60 }, "table tent": { sku: "AM", price: 60 },
+            "ปรินท์เคลือบ A4 ด้านเดียว": { sku: "A4M1x", price: 100 }, "ปรินท์เคลือบ A3 ด้านเดียว": { sku: "A3M1x", price: 150 },
+            "ปรินท์เคลือบ A4 สองด้าน": { sku: "A4M2x", price: 200 }, "ปรินท์เคลือบ A3 สองด้าน": { sku: "A3M2x", price: 300 },
+            "เล่มสันเกลียว A4 เฉพาะเนื้อใน": { sku: "BM", price: 70, addOns: { "สันเหล็ก": 80 } },
+            "เล่มพลาสติกล้วน A4 เฉพาะเนื้อใน": { sku: "EkonM", price: 80, addOns: { "booklet แม็คกลาง": 20, "ปกแข็ง หมุดโลหะ 3 ตัว": 500, "กระดาน clipboard": 200 } }
+        },
+        "ป้ายไฟ": {
+            "กล่องกลม 60 cm": { sku: "RL1", price: 3500 }, "กล่องกลม 120 cm": { sku: "RL2", price: 7500 },
+            "กล่องเหลี่ยม 60cm": { sku: "SL1", price: 3500 }, "กล่องเหลี่ยม 120cm": { sku: "SL2", price: 7500 },
+            "กล่อง custom": { sku: "CL", price: 15000 }, "neon flex": { sku: "NEON", price: 7500 }
+        },
+        "กราฟิกดีไซน์": {
+            "CI": { price: 10000 }, "LG": { price: 3000 }, "CH": { price: 2500 }, "FAC": { price: 5000 },
+            "COver": { price: 1000 }, "BOOK": { price: 5000 }, "PORTfolio": { price: 3000 },
+            "PAckaging": { price: 2000 }, "POSter": { price: 2000 }, "BRochoure": { price: 1000 }
+        },
+        "การ์ด": {
+            "ซอง พิมพ์ขาวดำ": { sku: "ENVbw", price: 3 }, "ซอง พิมพ์สี": { sku: "ENcolor", price: 5 },
+            "การ์ด 4x6 ด้านเดียว ": { sku: "1C4x6", addOns: { "100ใบ": 800,"200 ใบ":1200,"300 ใบ":1800, "500 ใบ":2500} },
+            "การ์ด 4x6 สองด้าน": { sku: "2C4x6", addOns: { "100ใบ": 1500,"200 ใบ":2000,"300 ใบ":3000, "500 ใบ":4500} },
+			addOns: { "เคลือบลามิเนต เงา ร้อยละ": 300,"เคลือบลามิเนต ด้าน ร้อยละ": 300},
+            
+			"การ์ด 5x7 ด้านเดียว": { sku: "1C5x7", addOns: { "100ใบ": 1000,"200 ใบ":1600,"300 ใบ":2100, "500 ใบ":3000} },
+            "การ์ด 5x7 สองด้าน ": { sku: "2C5x7", addOns: { "100ใบ": 1800,"200 ใบ":3200,"300 ใบ":4200, "500 ใบ":6500} },
+		 addOns: { "เคลือบลามิเนต เงา ร้อยละ": 400,"เคลือบลามิเนต ด้าน ร้อยละ": 400}
+			 },
+        "ใบปลิว / โปสเตอร์": {
+			
+            "ใบปลิว A5 ด้านเดียว": { sku: "LL",price: 00 },addOns: { "ออกแบบ" : 500, "1-49 แผ่นละ": 10,"50-99 แผ่นละ":8,"100 แผ่นละ":6}
+			,  
+			"ใบปลิว A5 สองด้าน": { sku: "LL",price: 0 },addOns: { "ออกแบบ" : 800, "1-49 แผ่นละ": 20,"50-99 แผ่นละ":15,"100 แผ่นละ":10}
+			,
+			"ใบปลิว A4 ด้านเดียว": { sku: "LL",price: 0 },addOns: { "ออกแบบ" : 500,"1-49 แผ่นละ": 20,"50-99 แผ่นละ":15,"100 แผ่นละ":10},
+			"ใบปลิว A4 สองด้าน": { sku: "LL",price: 0 },addOns: { "ออกแบบ" : 1000,"1-49 แผ่นละ": 48,"50-99 แผ่นละ":45,"100 แผ่นละ":40},
+			"ใบปลิว A3 สองด้าน": { sku: "LL",price: 0 },addOns: { "ออกแบบ" : 2000,"1-49 แผ่นละ": 48,"50-99 แผ่นละ":43,"100 แผ่นละ":38},
+            "posterA3 250 แกรม": { sku: "Poster",price: 0, addOns: { "ออกแบบ" : 2000,"1-49 แผ่นละ": 50,"50-99 แผ่นละ":45,"100 แผ่นละ":40} }
+			
+		},
+        "นามบัตร / บัตรสะสมแต้ม": {
+            "นามบัตรกระดาษอาร์ต ด้านเดียว": { sku: "NC", addOns: { "100ใบ": 300,"200 ใบ":500,"300 ใบ":700, "500 ใบ":1000,"1000 ใบ":1500} },
+			addOns: { "เคลือบลามิเนต เงา ร้อยละ": 100,"เคลือบลามิเนต ด้าน ร้อยละ": 100},
+			
+			"นามบัตรกระดาษอาร์ต สองด้าน": { sku: "NC", addOns: { "100ใบ": 450,"200 ใบ":700,"300 ใบ":900, "500 ใบ":1200,"1000 ใบ":2000} },
+				addOns: { "เคลือบลามิเนต เงา ร้อยละ": 100,"เคลือบลามิเนต ด้าน ร้อยละ": 100},
+			
+			"นามบัตรพลาสติก ฝ้า" : { sku: "ncPLC", addOns: { "100ใบ": 650 }}, 
+			"นามบัตรพลาสติก ใส" : { sku: "ncPLC", addOns: { "100ใบ": 650 }},
+			"นามบัตรพลาสติก ขาว" : { sku: "ncPLC", addOns: { "100ใบ": 650, "100ใบ สองด้าน": 1200 }},
+
+			"Premium namecard": { sku: "PRC", addOns: { "100ใบ ด้านเดียว": 650,"100ใบสองด้าน": 1200 } },	addOns: {"เคลือบลามิเนต ด้าน ร้อยละ": 100},
+
+          "นามบัตรMetalicทอง": { sku: "ncMetal", addOns: { "100ใบ ด้านเดียว": 650,"100ใบสองด้าน": 1200  } },
+		"บัตรสะสมแต้ม กระดาษคราฟท์": { sku: "ncCraft", addOns: { "100ใบ": 450,"200 ใบ":700,"300 ใบ":900, "500 ใบ":1200,"1000 ใบ":2000}}
+			
+        },
+		
+        "อคริลิค": {
+            "โล่อคริลิค": { sku: "MC" }, "พวงกุญแจ ไม่เกิน 10x10 cm": { sku: "AC",addOns: { "อันละ" : 150, "เกินห้าสิบอัน" : 50} }, "ป้ายชื่อตั้งโต๊ะ": { sku: "AC", price : 350 },
+           
+			" logo/ป้าย กลม/จตุรัส  พื้นอคริลิค + อักษรอคริลิค": { sku: "AC", addOns: { "20x20 cm" : 680, "30x30 cm" : 1550, "45x45 cm" : 3500, "60x60 cm" : 6100} },
+			" logo/ป้าย กลม/จตุรัส พื้นอคริลิค + ติดสติกเกอร์": { sku: "AC", addOns: { "20x20 cm" : 480, "30x30 cm" : 1080, "45x45 cm" : 2450, "60x60 cm" : 4270} },
+			
+			"ป้ายบ้าน/บริษัท แบผืนผ้า พื้นอคริลิค + อักษรอคริลิค": { sku: "AC", addOns: { "15x20 cm" : 550, "15x30 cm" : 800, "15x45 cm" : 1200, "30x40 cm" : 2040 , "40x60 cm" : 4080, "25x80 cm" : 3400} },
+			
+			"ป้ายบ้าน/บริษัท แบผืนผ้า พื้นอคริลิค + ติดสติกเกอร์": { sku: "AC", addOns: { "15x20 cm" : 350, "15x30 cm" : 560, "15x45 cm" : 840, "30x40 cm" : 1450 , "40x60 cm" : 2860, "25x80 cm" : 2400} },
+			
+
+			"ป้ายบ้าน/บริษัท สี่เหลี่ยมผืนผ้า พื้นอคริลิค + อักษรอคริลิค": { sku: "AC", addOns: { "15x20 cm" : 550, "15x30 cm" : 800, "15x45 cm" : 1200, "60x60 cm" : 4270} },
+			"ป้ายQR จ่ายเงิน": { sku: "AC", addOns: { "17x17 cm" : 380, "15x20 cm" : 500} },
+            "ร้านเล็บร้านขนตา": { sku: "AC", addOns: { "10x10 cm" : 350, "15x20 cm" : 450, "8x12cm": 450 } },
+			"กรอบป้ายแบบสอดรูป": { sku: "AC", addOns: { "เอ4" : 400, "เอ3 " : 800, "เอ2": 1600 , "45x45":1400,"60x60":2400} }
+        },
+        "ป้ายและบอร์ด": {
+            "ADS ขาว": { sku: "ADw", price: 550 }, "ADS ใส": { sku: "ADc", price: 550 }, "ADS ตู้ไฟ": { sku: "ADled", price: 1200 },
+            "ADS C2": { sku: "C2", price: 900 }, "photo": { sku: "PHO", price: 650 }, "PVC หลังขาว": { sku: "PVCw", price: 700 },
+            "PVC หลังเทา": { sku: "PVCg", price: 850 }, "BackLIT film": { sku: "BLIT", price: 1000 }, "ผ้า IT": { sku: "ADIT", price: 650 },
+            "ไวนีล": { sku: "VN", price: 250 }, "บอร์ดพลาสวูด 5 มิล": { sku: "PW5mil", price: 1000 }, "บอร์ดพลาสวูด 3 มิล": { sku: "PW3mil", price: 900 },
+            "บอร์ด โฟม": { sku: "FOB", price: 850 }, "บอร์ด ฟิวเจอร์บอร์ด": { sku: "FUB", price: 750 }, "บอร์ด อคริลิค": { sku: "ACB", price: 1500 },
+            "CANVAS พร้อมกรอบ": { sku: "canv", price: 450 }, "X-stand PP 60 180": { sku: "Xpp60", price: 1290 },
+            "X-stand PP 80 200": { sku: "Xpp80", price: 1490 }, "X-stand VN 60 180": { sku: "Xvn60", price: 650 },
+            "X-stand VN 80 200": { sku: "Xvn80", price: 850 }, "Roll up 60 180": { sku: "Roll60", price: 1390 },
+            "Roll up 80 200": { sku: "Roll80", price: 1690 }, "J flag ไม่รวมขา": { sku: "FL650", price: 650 },
+            "J flag รวมขา": { sku: "FL1090", price: 1090 }, "standie S": { sku: "STAs", price: 350 },
+            "standie ขาฟิว M": { sku: "STAm", price: 650 }, "standie ขาฟิว L": { sku: "STAl", price: 1200 },
+            "standie ขาฟิว XL": { sku: "STAxl", price: 1750 }, "Standie ขาเหล็ก หน้าฟิว": { sku: "STAfu", price: 1450 },
+            "Standie ขาเหล็ก หน้าพลาสวูด": { sku: "STApw", price: 1950 }, "ป้ายคาเฟ่": { sku: "cafe", price: 2500 },
+            "ป้ายโครงงาน 3 พับ": { sku: "PROJ", price: 3500 }, "ป้ายพร็อบถ่ายรูป": { sku: "PROP", price: 250 },
+            "ติดตู้ไอติม": { sku: "ITIM", price: 6500 }, "ติดบูธ": { sku: "BOOTH", price: 10000 },
+            "ไวนีล 4 pass": { sku: "VN4p", price: 350 }, "ไวนีล 6 pass": { sku: "VN6p", price: 450 },
+            addOns: { "เคลือบกัน UV": 400, "ติดตั้ง บอร์ด (กาวตะปูติดผนัง)": 300, "โครงแบ็คดรอป 2x2 เมตร": 4000, "โครงและขึ้งอาคาร 1 คู่หา": 14000, "ขึ้งโครงเหล็ก (รีเวท ต่อ เมตร)": 1000, "โครงเหล็ก+ขึ้งบนชายคา 1x4 เมตร": 6000 }
+        
+		
+		 },
+        "CANVAS": { 
+			"CANVAS ปรินท์อย่างเดียว" : { sku: "canPrint ", price: 1200 },
+			"CANVAS พร้อมกรอบ": { sku: "can ", price: 0,addOns: { "25x25": 400, "25x35": 450, "50x50": 950, "60x80": 1500, "80x120": 2900}}
+     }
+   
+    };
+
+    // --- DOM ELEMENTS ---
+    const form = document.getElementById('orderForm');
+    const groupSelect = document.getElementById('productGroup');
+    const categorySelect = document.getElementById('productCategory');
+    const skuInput = document.getElementById('sku');
+    const unitPriceInput = document.getElementById('unitPrice');
+    const quantityInput = document.getElementById('quantity');
+    const addOnsContainer = document.getElementById('addOnsContainer');
+    const addOnsContent = document.getElementById('addOnsContent');
+    const paidInput = document.getElementById('paidAmount');
+    const depositInput = document.getElementById('depositAmount');
+    const addOrderBtn = document.getElementById('addOrderBtn');
+    const ordersTableBody = document.getElementById('ordersTableBody');
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+
+    // Summary fields
+    const subtotalEl = document.getElementById('subtotal');
+    const vatEl = document.getElementById('vat');
+    const totalEl = document.getElementById('total');
+    const balanceEl = document.getElementById('balance');
+    
+    let orders = [];
+
+    // --- FUNCTIONS ---
+
+    // Populate Product Group dropdown
+    function populateGroups() {
+        groupSelect.innerHTML = '<option value="">-- เลือกกลุ่มสินค้า --</option>';
+        for (const group in productData) {
+            const option = document.createElement('option');
+            option.value = group;
+            option.textContent = group;
+            groupSelect.appendChild(option);
+        }
+    }
+
+    // Update Category dropdown based on selected Group
+    function updateCategories() {
+        const selectedGroup = groupSelect.value;
+        categorySelect.innerHTML = '<option value="">-- เลือก Category --</option>';
+        resetProductDetails();
+
+        if (selectedGroup && productData[selectedGroup]) {
+            categorySelect.disabled = false;
+            const categories = productData[selectedGroup];
+            for (const category in categories) {
+                if (category !== 'addOns') { // Exclude group-level addOns
+                    const option = document.createElement('option');
+                    option.value = category;
+                    option.textContent = category;
+                    categorySelect.appendChild(option);
+                }
+            }
+        } else {
+            categorySelect.disabled = true;
+        }
+        
+        // Show/hide pages field based on selection
+        togglePagesField();
+    }
+
+    // Update SKU, Price, and Add-ons based on selected Category
+    function updateProductDetails() {
+        const group = groupSelect.value;
+        const category = categorySelect.value;
+        resetProductDetails();
+
+        if (group && category && productData[group] && productData[group][category]) {
+            const details = productData[group][category];
+            skuInput.value = details.sku || '';
+            unitPriceInput.value = details.price || 0;
+            
+            // Handle add-ons
+            const categoryAddOns = details.addOns;
+            const groupAddOns = productData[group].addOns;
+            const allAddOns = { ...categoryAddOns, ...groupAddOns };
+
+            if (allAddOns && Object.keys(allAddOns).length > 0) {
+                addOnsContainer.classList.remove('hidden');
+                addOnsContainer.style.display = 'block';
+                addOnsContent.innerHTML = '';
+                for (const name in allAddOns) {
+                    const price = allAddOns[name];
+                    const addOnDiv = document.createElement('div');
+                    addOnDiv.className = 'addon-item';
+                    addOnDiv.innerHTML = `
+                        <label class="addon-label">
+                            <input type="checkbox" class="addon-checkbox" name="addon" value="${price}">
+                            <span>${name}</span>
+                        </label>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <input type="number" class="addon-quantity form-input" value="1" min="0" style="width: 80px; padding: 8px 12px; font-size: 0.9rem;" placeholder="จำนวน">
+                            <span class="addon-price">×${price.toLocaleString()} ฿</span>
+                        </div>
+                    `;
+                    addOnsContent.appendChild(addOnDiv);
+                }
+                document.querySelectorAll('.addon-checkbox').forEach(cb => cb.addEventListener('change', calculateTotals));
+                document.querySelectorAll('.addon-quantity').forEach(input => input.addEventListener('input', calculateTotals));
+            }
+        }
+        calculateTotals();
+        togglePagesField();
+    }
+
+    // Show/hide pages field for booklet categories
+    function togglePagesField() {
+        const group = groupSelect.value;
+        const category = categorySelect.value;
+        const pagesGroup = document.getElementById('pagesGroup');
+        const stickerNote = document.getElementById('stickerNote');
+        
+        if (group === 'เมนูอาหาร' && (category === 'เล่มสันเกลียว A4 เฉพาะเนื้อใน' || category === 'เล่มพลาสติกล้วน A4 เฉพาะเนื้อใน')) {
+            pagesGroup.style.display = 'block';
+        } else {
+            pagesGroup.style.display = 'none';
+            document.getElementById('pages').value = 1;
+        }
+
+        // Show/hide sticker cutting note
+        if (group === 'ตัดสติ๊กเกอร์') {
+            stickerNote.classList.remove('hidden');
+            stickerNote.style.display = 'block';
+        } else {
+            stickerNote.classList.add('hidden');
+            stickerNote.style.display = 'none';
+        }
+    }
+
+    // Reset product-specific fields
+    function resetProductDetails() {
+        skuInput.value = '';
+        unitPriceInput.value = 0;
+        addOnsContainer.classList.add('hidden');
+        addOnsContainer.style.display = 'none';
+        addOnsContent.innerHTML = '';
+    }
+
+    // Calculate all financial values
+    function calculateTotals() {
+        const price = parseFloat(unitPriceInput.value) || 0;
+        const qty = parseInt(quantityInput.value) || 0;
+        const pages = parseInt(document.getElementById('pages').value) || 1;
+        const paid = parseFloat(paidInput.value) || 0;
+        const deposit = parseFloat(depositInput.value) || 0;
+
+        let addOnCost = 0;
+        document.querySelectorAll('.addon-checkbox:checked').forEach(checkbox => {
+            const addonPrice = parseFloat(checkbox.value);
+            const addonQuantity = parseInt(checkbox.closest('.addon-item').querySelector('.addon-quantity').value) || 1;
+            addOnCost += addonPrice * addonQuantity;
+        });
+		
+	
+        // Calculate base cost (include pages multiplier for booklets)
+        const group = groupSelect.value;
+        const category = categorySelect.value;
+        let baseCost = price * qty;
+        
+        if (group === 'เมนูอาหาร' && (category === 'เล่มสันเกลียว A4 เฉพาะเนื้อใน' || category === 'เล่มพลาสติกล้วน A4 เฉพาะเนื้อใน')) {
+            baseCost = price * qty * pages;
+        }
+
+        const subtotal = baseCost + addOnCost;
+        const vat = subtotal * 0.07;
+        const total = subtotal + vat;
+        const balance = total - paid - deposit;
+
+        subtotalEl.textContent = `${subtotal.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ฿`;
+        vatEl.textContent = `${vat.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ฿`;
+        totalEl.textContent = `${total.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ฿`;
+        balanceEl.textContent = `${balance.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ฿`;
+    }
+    
+	
+    // Render the orders table
+function renderTable() {
+    ordersTableBody.innerHTML = '';
+    if (orders.length === 0) {
+        ordersTableBody.innerHTML = `<tr><td colspan="10" class="no-data">ยังไม่มีข้อมูล...</td></tr>`;
+        return;
+    }
+
+    let totalAllOrders = 0;
+    let totalBalanceDue = 0;
+
+    orders.forEach((order, index) => {
+        const row = document.createElement('tr');
+        const orderTotal = parseFloat(order['ยอดรวมราคาสินค้า']);
+        const orderBalance = parseFloat(order['คงเหลือค้างจ่าย']);
+
+        totalAllOrders += orderTotal;
+        totalBalanceDue += orderBalance;
+
+        row.innerHTML = `
+            <td>${order['ชื่อลูกค้า']}</td>
+            <td>${order['วันสั่ง']}</td>
+            <td>${order['กลุ่มสินค้า']}</td>
+            <td>${order['Category']}</td>
+            <td>${order['จำนวนที่ลูกค้าสั่ง']}</td>
+            <td>${orderTotal.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+            <td style="color: #ff3b30; font-weight: 600;">${orderBalance.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+            <td>${order['วิธีการชำระเงิน'] || '-'}</td>
+            <td>${order['พนักงานผู้รับงาน'] || '-'}</td>
+            <td>
+                <button class="delete-btn" onclick="deleteOrder(${index})">
+                    🗑️ ลบ
+                </button>
+            </td>
+        `;
+        ordersTableBody.appendChild(row);
+    });
+
+    // Add a new row for the grand totals
+    const totalRow = document.createElement('tr');
+    totalRow.style.fontWeight = 'bold';
+    totalRow.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+    totalRow.innerHTML = `
+        <td colspan="5" style="text-align: right; padding-right: 20px; font-size: 1.1rem; color: #ff8e53;">ยอดรวมทั้งหมด</td>
+        <td style="font-size: 1.1rem; color: #4ecdc4;">${totalAllOrders.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+        <td style="font-size: 1.1rem; color: #ff3b30;">${totalBalanceDue.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+        <td colspan="3"></td>
+    `;
+    ordersTableBody.appendChild(totalRow);
+}
+
+window.deleteOrder = (index) => {
+    if (confirm('คุณต้องการลบรายการนี้ใช่หรือไม่?')) {
+        orders.splice(index, 1);
+        renderTable();
+    }
+};
+
+    window.deleteOrder = (index) => {
+        if (confirm('คุณต้องการลบรายการนี้ใช่หรือไม่?')) {
+            orders.splice(index, 1);
+            renderTable();
+        }
+    };
+
+    // Add a new order
+    function addOrder() {
+        // Validation
+        if (!document.getElementById('customerName').value || !groupSelect.value || !categorySelect.value) {
+            alert('กรุณากรอกข้อมูลลูกค้า กลุ่มสินค้า และ Category ให้ครบถ้วน');
+            return;
+        }
+        
+        let addOnCost = 0;
+        let addOnDetails = [];
+        document.querySelectorAll('.addon-checkbox:checked').forEach(checkbox => {
+            const addonPrice = parseFloat(checkbox.value);
+            const addonQuantity = parseInt(checkbox.closest('.addon-item').querySelector('.addon-quantity').value) || 1;
+            addOnCost += addonPrice * addonQuantity;
+            const label = checkbox.parentElement.querySelector('span').textContent;
+            addOnDetails.push(`${label} (${addonQuantity})`);
+        });
+
+        const price = parseFloat(unitPriceInput.value) || 0;
+        const qty = parseInt(quantityInput.value) || 1;
+        const pages = parseInt(document.getElementById('pages').value) || 1;
+        const paid = parseFloat(paidInput.value) || 0;
+        const deposit = parseFloat(depositInput.value) || 0;
+
+        // Calculate base cost (include pages multiplier for booklets)
+        const group = groupSelect.value;
+        const category = categorySelect.value;
+        let baseCost = price * qty;
+        
+        if (group === 'เมนูอาหาร' && (category === 'เล่มสันเกลียว A4 เฉพาะเนื้อใน' || category === 'เล่มพลาสติกล้วน A4 เฉพาะเนื้อใน')) {
+            baseCost = price * qty * pages;
+        }
+
+        const subtotal = baseCost + addOnCost;
+        const vat = subtotal * 0.07;
+        const total = subtotal + vat;
+        const balance = total - paid - deposit;
+
+        const order = {
+            'ชื่อลูกค้า': document.getElementById('customerName').value,
+            'เบอร์โทร': document.getElementById('customerPhone').value,
+            'ไลน์': document.getElementById('customerLine').value,
+            'วันสั่ง': document.getElementById('orderDate').value,
+            'วันนัดรับงาน': document.getElementById('pickupDate').value,
+            'กลุ่มสินค้า': groupSelect.value,
+            'Category': categorySelect.value,
+            'ราคาต่อหน่วย': price,
+            'จำนวนที่ลูกค้าสั่ง': qty,
+            'จำนวนหน้า': group === 'เมนูอาหาร' && (category === 'เล่มสันเกลียว A4 เฉพาะเนื้อใน' || category === 'เล่มพลาสติกล้วน A4 เฉพาะเนื้อใน') ? pages : '',
+            'Add-on Cost': addOnCost,
+            'Add-on Details': addOnDetails.join(', '),
+            'ยอดรวมเงิน': subtotal.toFixed(2),
+            'ภาษี 7%': vat.toFixed(2),
+            'ยอดรวมราคาสินค้า': total.toFixed(2),
+            'จ่ายแล้ว': paid,
+            'มัดจำ': deposit,
+            'คงเหลือค้างจ่าย': balance.toFixed(2),
+            'วิธีการชำระเงิน': document.getElementById('paymentMethod').value,
+            'พนักงานผู้รับงาน': document.getElementById('staffName').value,
+            'รหัสวัสดุ': skuInput.value,
+        };
+
+        orders.push(order);
+        renderTable();
+        
+        // Reset form fields but keep customer info
+        categorySelect.value = "";
+        unitPriceInput.value = 0;
+        quantityInput.value = 1;
+        document.getElementById('pages').value = 1;
+        paidInput.value = 0;
+        depositInput.value = 0;
+        document.getElementById('paymentMethod').value = "";
+        document.getElementById('staffName').value = "";
+        updateProductDetails(); // This will clear SKU and add-ons
+        
+        // Success feedback
+        addOrderBtn.innerHTML = '<span>✅ เพิ่มสำเร็จ!</span>';
+        setTimeout(() => {
+            addOrderBtn.innerHTML = '<span>➕ เพิ่มรายการสั่งซื้อ</span>';
+        }, 1500);
+    }
+
+    // Export data to CSV
+    function exportToCSV() {
+        if (orders.length === 0) {
+            alert('ไม่มีข้อมูลสำหรับ Export');
+            return;
+        }
+
+        const headers = Object.keys(orders[0]);
+        const csvRows = [headers.join(',')];
+
+        orders.forEach(order => {
+            const values = headers.map(header => {
+                const escaped = ('' + order[header]).replace(/"/g, '""');
+                return `"${escaped}"`;
+            });
+            csvRows.push(values.join(','));
+        });
+
+        const csvString = csvRows.join('\n');
+        const blob = new Blob([`\uFEFF${csvString}`], { type: 'text/csv;charset=utf-8;' }); // Add BOM for Excel
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.setAttribute('hidden', '');
+        a.setAttribute('href', url);
+        a.setAttribute('download', `orders_${new Date().toISOString().slice(0,10)}.csv`);
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        
+        // Success feedback
+        exportCsvBtn.innerHTML = '<span>✅ Export สำเร็จ!</span>';
+        setTimeout(() => {
+            exportCsvBtn.innerHTML = '<span>📥 Export CSV</span>';
+        }, 1500);
+    }
+
+    // --- EVENT LISTENERS ---
+    groupSelect.addEventListener('change', updateCategories);
+    categorySelect.addEventListener('change', updateProductDetails);
+    
+    // Add listeners to all inputs that affect calculation
+    const calculationInputs = [unitPriceInput, quantityInput, document.getElementById('pages'), paidInput, depositInput];
+    calculationInputs.forEach(input => input.addEventListener('input', calculateTotals));
+    
+    addOrderBtn.addEventListener('click', addOrder);
+    exportCsvBtn.addEventListener('click', exportToCSV);
+
+    // --- INITIALIZATION ---
+    populateGroups();
+    // Set default order date to today
+    const today = new Date().toISOString().slice(0, 10);
+    document.getElementById('orderDate').value = today;
+	
+	
+});
+	
+</script>
+
+</body>
+</html>
